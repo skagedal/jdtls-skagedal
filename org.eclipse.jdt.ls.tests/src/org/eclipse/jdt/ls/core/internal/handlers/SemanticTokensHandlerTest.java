@@ -48,13 +48,13 @@ import org.mockito.junit.jupiter.MockitoExtension;
 public class SemanticTokensHandlerTest extends AbstractProjectsManagerBasedTest {
 	private IJavaProject semanticTokensProject;
 	private IPackageFragment fooPackage;
-	private String classFileUri = "jdt://contents/foo.jar/foo/bar.class?%3Dsemantic-tokens%2Ffoo.jar%3Cfoo%28bar.class";
+	private String classFileUri = "jdt://contents/foo.jar/foo/bar.class?%3Dorg.example-semantic-tokens%2Ffoo.jar%3Cfoo%28bar.class";
 	private String moduleInfoUri;
 
 	@BeforeEach
 	public void setup() throws Exception {
 		importProjects("maven/semantic-tokens");
-		semanticTokensProject = JavaCore.create(WorkspaceHelper.getProject("semantic-tokens"));
+		semanticTokensProject = JavaCore.create(WorkspaceHelper.getProject("org.example-semantic-tokens"));
 		setOptions();
 
 		IPackageFragmentRoot root = semanticTokensProject.getPackageFragmentRoot(
@@ -497,6 +497,22 @@ public class SemanticTokensHandlerTest extends AbstractProjectsManagerBasedTest 
 				.assertNextToken("ArrayList", "class", "public", "generic") //
 				.assertNextToken("T", "typeParameter", "typeArgument") //
 				.endAssertion();
+	}
+
+	@Test
+	public void testSemanticTokens_TextBlockWithLanguageComment() throws JavaModelException {
+		TokenAssertionHelper.beginAssertion(getURI("TextBlocks.java"), "keyword", "modifier", "number", "class", "string", "comment")
+			.assertNextToken("public", "modifier")
+			.assertNextToken("class", "modifier")
+			.assertNextToken("TextBlocks", "class", "public", "declaration")
+			.assertNextToken("String", "class", "public", "readonly")
+			.assertNextToken("public", "modifier")
+			.assertNextToken("class", "modifier")
+			.assertNextToken("Hello", "class")
+			.assertNextToken("int", "keyword")
+			.assertNextToken("42", "number")
+			.assertNextToken("String", "class", "public", "readonly")
+		.endAssertion();
 	}
 
 	private String getURI(String compilationUnitName) {

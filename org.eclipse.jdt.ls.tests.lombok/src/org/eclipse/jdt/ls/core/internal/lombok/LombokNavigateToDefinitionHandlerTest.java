@@ -34,6 +34,9 @@ import org.eclipse.lsp4j.TextDocumentPositionParams;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
+/**
+ * See {@link JavaLombokTestPlugin} for notes on running these tests.
+ */
 public class LombokNavigateToDefinitionHandlerTest extends AbstractProjectsManagerBasedTest {
 
 	private NavigateToDefinitionHandler handler;
@@ -43,7 +46,7 @@ public class LombokNavigateToDefinitionHandlerTest extends AbstractProjectsManag
 	public void setUp() throws Exception {
 		handler = new NavigateToDefinitionHandler(preferenceManager);
 		importProjects("maven/mavenlombok");
-		project = WorkspaceHelper.getProject("mavenlombok");
+		project = WorkspaceHelper.getProject("org.sample-mavenlombok");
 		Job.getJobManager().join(ResourcesPlugin.FAMILY_AUTO_BUILD, monitor);
 		Job.getJobManager().join(ResourcesPlugin.FAMILY_MANUAL_BUILD, monitor);
 		Job.getJobManager().join(ResourcesPlugin.FAMILY_AUTO_REFRESH, monitor);

@@ -89,6 +89,12 @@
                   id="java.project.updateSettings">
             </command>
             <command
+                  id="java.project.configureProblemSeverity">
+            </command>
+            <command
+                  id="java.project.generateFormatterSettings">
+            </command>
+            <command
                   id="java.project.isTestFile">
             </command>
             <command
